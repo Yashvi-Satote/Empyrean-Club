@@ -198,7 +198,7 @@ The deployment uses an explicit Astro preset:
 - `vercel.json` adds security headers and immutable caching for `/_astro/*` and `/fonts/*`
 - `.vercelignore` keeps local audit output and build artifacts out of the upload
 
-Deploy from the CLI with `npx vercel --prod`. The first production deployment was created from the CLI. To deploy automatically on every push, connect the GitHub repository in the Vercel dashboard; the CLI `vercel git connect` command requires the Vercel GitHub integration to be installed on the account first. Add the verification variables under **Project Settings → Environment Variables**.
+Deploy from the CLI with `npx vercel --prod`. The GitHub repository is connected to the Vercel project, so pushes to `main` deploy automatically to production. Add the verification variables under **Project Settings → Environment Variables**.
 
 ### Netlify
 
