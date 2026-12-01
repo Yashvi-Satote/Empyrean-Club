@@ -200,8 +200,8 @@ There is no ranking guarantee, and the site has not been deployed. After launch:
 - **No volume data.** The priority order is based on exact-match autocomplete presence, intent clarity, and scope fit. It is not a revenue or traffic forecast.
 - **Autocomplete is personalized and volatile.** Results can vary by location, account state, and date. The evidence table is a snapshot, not a permanent ranking.
 - **SERP layouts change.** AI overviews, featured snippets, and shopping units can change the click opportunity for informational queries. The site is written to be extractable (direct answers, tables, FAQs) but cannot control the layout.
-- **New-domain authority is unknown.** The site has no backlink profile, no Search Console history, and no live deployment. Competitive difficulty is therefore unmeasured.
-- **The production origin is a placeholder.** Canonicals and sitemap URLs use `https://empyreanclub.com` until the real domain is configured.
+- **New-domain authority is unknown.** The site has no backlink profile and no Search Console history. Competitive difficulty is therefore unmeasured.
+- **The custom domain is not configured.** Canonicals and sitemap URLs use the Vercel production host `https://empyrean-club-theta.vercel.app` until a branded domain is attached.
 - **Trust-page labels are not volume targets.** They exist for clarity and accountability, not to compete for commercial keywords.
 
 ## 12. Revision log

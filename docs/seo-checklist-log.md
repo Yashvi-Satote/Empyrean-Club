@@ -6,7 +6,7 @@
 **Runtime:** Node.js 24.19.0, npm 11.17.0
 **Preview host:** `http://localhost:4321`
 **Live host:** `https://empyrean-club-theta.vercel.app`
-**Overall verdict:** **PASS for the implemented scope**, with documented launch placeholders. No content, technical, accessibility, or performance failures remain. The placeholders are configuration items, not implementation defects.
+**Overall verdict:** **PASS for the implemented scope**, with the custom domain and search verification still pending. No content, technical, accessibility, or performance failures remain. The remaining items are launch configuration, not implementation defects.
 
 > The site is deployed on Vercel. The audit results in sections 1–13 come from the local production build served by `astro preview`; section 14 records the post-deploy smoke test against the live host. Mobile Lighthouse numbers remain lab estimates, not field data.
 
@@ -53,7 +53,7 @@ Lighthouse was run separately against the preview URL with mobile emulation; the
 | Required schema types | PASS | `WebSite`, `Organization`, `BreadcrumbList` sitewide; `Book` on three books; `FAQPage` on eight pages; `Article` on pillar and reading order |
 | Documentation deliverables | PASS | `README.md`, `docs/keyword-research.md`, this log, and `docs/seo-report.md` |
 | Build, link, accessibility, and performance audits | PASS | Results in section 7 |
-| Placeholders for personal/contact/verification data | PASS | Domain, Formspree endpoint, email, and verification codes are explicitly marked |
+| Contact and verification configuration | PASS | Formspree endpoint and public email are live; search verification codes remain environment placeholders |
 
 ## 3. Page inventory and indexability
 
@@ -214,7 +214,7 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 | Critical CSS footprint | PASS | One small CSS bundle; no client JS |
 | Caching | PASS (configured) | Immutable one-year caching for `/_astro/*` and `/fonts/*` |
 | Compression | NOT MEASURED | Netlify normally compresses assets; not verified locally |
-| Field data | NOT AVAILABLE | No deployment, no CrUX/field data |
+| Field data | NOT AVAILABLE | Deployment is new; no CrUX/field data yet |
 
 ## 10. Trust, originality, and E-E-A-T
 
@@ -228,10 +228,10 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 | Release-date verification | PASS | May 2, 2023; November 7, 2023; January 21, 2025 |
 | Original artwork | PASS | CSS/SVG book covers and a generated hero illustration; no copyrighted covers |
 | No copied text | PASS | Summaries and FAQ answers are original to the site |
-| Contact route | PASS (template) | Accessible form plus email placeholder |
+| Contact route | PASS | Accessible form posts to the live Formspree endpoint; public email configured |
 | Privacy disclosure | PASS | Plain-language policy covering the form, logs, and third parties |
 | Dates and freshness | PASS | Published and last-reviewed dates on editorial pages and trust pages |
-| External validation | PARTIAL | No third-party reviews or backlinks yet; the site is new and undeployed |
+| External validation | PARTIAL | No third-party reviews or backlinks yet; the site is newly deployed |
 
 ## 11. Scope and content-quality review
 
@@ -290,8 +290,8 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 - [x] Verify the live origin. Canonicals, OG URLs, `robots.txt`, and the sitemap use the Vercel production host.
 - [x] Verify security and cache headers on the live host.
 - [ ] Attach a custom domain and set `SITE_URL` if the branded host should replace the Vercel host.
-- [ ] Replace the Formspree endpoint in `src/pages/contact.astro`.
-- [ ] Replace `hello@empyreanclub.com` in `src/data/site.ts` and the contact/privacy copy.
+- [x] Replace the Formspree endpoint in `src/pages/contact.astro` with `https://formspree.io/f/xoedgqdo`.
+- [x] Replace the placeholder email with `yashvisatote4@gmail.com` in `src/data/site.ts` and the contact/privacy copy.
 - [ ] Set Google and Bing verification values in the host environment.
 - [ ] Submit `sitemap-index.xml` in Search Console and Bing Webmaster Tools.
 - [ ] Re-run the full link checker and Lighthouse suite against the live host.
@@ -308,8 +308,8 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 ## 13. Open items before launch
 
 1. **Custom domain.** The deployment currently uses `https://empyrean-club-theta.vercel.app`. Attach the branded domain and set `SITE_URL` when it is ready; every canonical, OG URL, sitemap entry, and `robots.txt` line follows the configured origin.
-2. **Contact delivery.** The form posts to `https://formspree.io/f/your-form-id`. Create the real form and replace the endpoint. Test a submission and the success/error states.
-3. **Contact email.** Replace the placeholder in `SITE.email` and in the visible contact/privacy wording.
+2. **Contact delivery.** The form posts to `https://formspree.io/f/xoedgqdo` and delivers to `yashvisatote4@gmail.com`. A test submission returned `{"ok":true}`; recheck the success/error states after any form changes.
+3. **Contact email.** `SITE.email` and the contact/privacy wording use `yashvisatote4@gmail.com`. Replace it if a branded address is added later.
 4. **Verification codes.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host, not in the repository. Empty values correctly omit the tags.
 5. **Sitemap submission.** Submit `https://empyrean-club-theta.vercel.app/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools, then resubmit after a custom domain is attached.
 6. **Live re-audit.** `npm run links` and Lighthouse were run against `localhost:4321`. Re-run them against the live host, where compression, HTTP/2, and CDN behavior may change the performance numbers.
@@ -334,7 +334,7 @@ Checked on December 1, 2026 against `https://empyrean-club-theta.vercel.app`.
 | Sitemap URL sweep | PASS | All 9 URLs return HTTP 200 with matching canonicals and exactly one H1 |
 | Live Lighthouse mobile (home) | PASS | Performance 99, Accessibility 100, Best Practices 100, SEO 100; LCP 1.9 s, CLS 0, TBT 65 ms |
 | GitHub auto-deploy | PASS | `main` push deployed as `dpl_EqH6Hj1Wvu8Rvknpb9WZT2dtgagn` in 21 s and aliased to `https://empyrean-club-theta.vercel.app` |
-| Contact form delivery | PENDING | The form still posts to the Formspree placeholder `your-form-id` |
+| Contact form delivery | PASS | `https://formspree.io/f/xoedgqdo` accepted a test submission and returned `{"ok":true}`; public email is `yashvisatote4@gmail.com` |
 
 ## 15. Evidence index
 

@@ -4,7 +4,7 @@ An independent, spoiler-aware fan guide to the first three books of **The Empyre
 
 The site is a static Astro build with original editorial writing, a black-and-gold visual system, practical content notes, a clear reading order, and a strict spoiler policy. It is not affiliated with the author, publisher, or any rights holder.
 
-> **Project status:** deployed to Vercel at <https://empyrean-club-theta.vercel.app>. The contact form endpoint, contact email, custom domain, and Search Console/Bing verification values remain launch placeholders. See [Deployment](#deployment) and [Known limitations](#known-limitations).
+> **Project status:** deployed to Vercel at <https://empyrean-club-theta.vercel.app>. The contact form and public email are live; the custom domain and Search Console/Bing verification values remain launch placeholders. See [Deployment](#deployment) and [Known limitations](#known-limitations).
 
 ## What is included
 
@@ -17,7 +17,7 @@ The site is a static Astro build with original editorial writing, a black-and-go
 | Onyx Storm | `/onyx-storm/` | Third-book guide, release details, content warnings, optional spoilers |
 | Reading order | `/empyrean-series-reading-order/` | Publication order, why order matters, and common questions |
 | About | `/about/` | Author, editorial policy, spoiler policy, and disclosure |
-| Contact | `/contact/` | Accessible correction/question form and direct email placeholder |
+| Contact | `/contact/` | Accessible correction/question form and direct email |
 | Privacy policy | `/privacy-policy/` | Plain-language privacy template for a static fan site |
 | 404 | `/404.html` | No-index error page with useful recovery links |
 
@@ -213,8 +213,8 @@ The checked-in `netlify.toml` is an alternative deployment path:
 ### Before launch
 
 1. **Set the production origin.** This deployment already uses `VERCEL_PROJECT_PRODUCTION_URL`, so canonicals, `robots.txt`, and the sitemap point to `https://empyrean-club-theta.vercel.app`. Set `SITE_URL` when a custom domain is ready; the local fallback remains the placeholder `https://empyreanclub.com`.
-2. **Replace the contact endpoint.** In `src/pages/contact.astro`, replace `https://formspree.io/f/your-form-id` with the live Formspree form URL.
-3. **Replace the contact email.** Update `SITE.email` in `src/data/site.ts` and the placeholder wording on the contact and privacy pages.
+2. **Contact form.** Live at `https://formspree.io/f/xoedgqdo`; submissions are delivered to `yashvisatote4@gmail.com`. The endpoint accepted a live test submission.
+3. **Contact email.** `SITE.email` is `yashvisatote4@gmail.com`. Update it if a branded address replaces the Gmail address.
 4. **Add verification codes.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host's environment settings. The tags are emitted only when the values exist. See `.env.example`.
 5. **Submit the sitemap.** Add `https://<your-domain>/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools after the first deploy.
 6. **Verify redirects and canonicals.** Confirm `www` redirects to the canonical host and that every page returns the expected trailing-slash URL.
@@ -233,13 +233,14 @@ The checked-in `netlify.toml` is an alternative deployment path:
 | Layout checks | No horizontal overflow at 360 px on all nine indexable pages |
 | Post-deploy smoke test | Home, book, contact, robots, sitemap, and 404 return expected statuses; all 9 sitemap URLs have matching canonicals and one H1; security and cache headers present |
 | Live Lighthouse mobile (home) | Performance 99; Accessibility 100; Best Practices 100; SEO 100; LCP 1.9 s; CLS 0; TBT 65 ms |
+| Contact form | Live Formspree endpoint accepted a test submission and returned `{"ok":true}` |
 | Dependency audit | 2 moderate dev-only advisories in `linkinator`'s glob/minimatch chain; no runtime dependency exposure |
 
 ## Known limitations
 
 - **Search volumes are not verified.** The keyword research uses Google autocomplete and observed SERP evidence, not a paid volume tool. Treat the priority order as directional, not as measured demand.
 - **A custom domain is not configured.** The live site uses the Vercel production host `https://empyrean-club-theta.vercel.app`, and canonicals, OG URLs, robots, and the sitemap follow that host. Set `SITE_URL` or attach a custom domain before submitting the site as a branded property.
-- **The contact form is a template.** The Formspree ID and contact email are placeholders; the form will not deliver until they are replaced.
+- **The contact form depends on Formspree.** The live form uses Formspree’s free tier, so delivery is subject to that service’s availability and submission limits.
 - **Search Console and Bing verification are not configured.** The meta tags are environment-driven and intentionally omitted from the local build.
 - **Live performance is verified on the home page only.** The live mobile Lighthouse run scored 99, but the other eight pages and the full link checker still need a live re-run. The other Lighthouse and link-checker results above come from the local production preview.
 - **Scope is intentionally limited to the first three books.** Later releases, fan theories, merchandise, and speculative future-book news are out of scope. The official author page is the source of truth for publication updates.

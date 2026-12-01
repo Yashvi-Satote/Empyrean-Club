@@ -4,7 +4,7 @@
 **Prepared by:** Yashvi Satote
 **Date:** December 1, 2026
 **Scope:** A fan guide to the first three books of *The Empyrean* by Rebecca Yarros — *Fourth Wing*, *Iron Flame*, and *Onyx Storm*
-**Status:** Complete local build and audit; not deployed
+**Status:** Deployed to Vercel; contact form and public email live; custom domain and search verification pending
 
 ---
 
@@ -21,9 +21,11 @@ The implementation is technically clean:
 - **CLS is 0** on every audited page. Mobile Lighthouse performance ranges from **86 to 98**; desktop home scores **100** across all four categories.
 - **The link checker found 0 broken links** in 27 scanned URLs, including every external source.
 
-The main gaps are launch configuration, not implementation: the production domain, contact endpoint, contact email, and Search Console/Bing verification values are placeholders. There is no deployment, no field data, no backlink profile, and no paid keyword-volume data. Those limits are documented below rather than hidden.
+**Post-launch update (December 1, 2026):** the site is deployed at `https://empyrean-club-theta.vercel.app`, the contact form posts to a live Formspree endpoint, and the public contact email is configured. The custom domain and Search Console/Bing verification remain pending. The audit results below describe the local build that was measured before launch; live verification is recorded in [`docs/seo-checklist-log.md`](./seo-checklist-log.md).
 
-**Bottom line:** the site is ready to deploy after the placeholder replacements in section 14. Its SEO ceiling will then depend on indexing, query-page fit, and earned authority — not on missing technical fundamentals.
+The remaining gaps are launch configuration and measurement, not implementation: a custom domain, Search Console/Bing verification, sitemap submission, and a full live re-audit. There is no field data, no backlink profile, and no paid keyword-volume data. Those limits are documented below rather than hidden.
+
+**Bottom line:** the site is deployed and technically ready to index. Its SEO ceiling will depend on indexing, query-page fit, and earned authority — not on missing technical fundamentals.
 
 ---
 
@@ -45,7 +47,7 @@ The main gaps are launch configuration, not implementation: the production domai
 - Astro + Tailwind + typed content collections.
 - Static output with minimal JavaScript.
 - WCAG AA target.
-- Placeholders for personal, contact, and verification details.
+- Remaining launch configuration for the custom domain and search verification.
 - A finite page count: five editorial pages plus home, three trust pages, and a 404.
 
 The page count is a feature, not a limitation. A small site can be internally consistent, fully audited, and easy to maintain. The risk is thin coverage, which is managed by giving each page a distinct intent and enough depth to answer the query completely.
@@ -361,7 +363,7 @@ The performance strategy is to ship less:
 - **LCP under 1 second** in the lab is strong. Real-world LCP will depend on the host, network, and CDN.
 - **TBT 160-560 ms** on mobile is the main reason performance is not uniformly 100. The cost is page parsing, style, and layout work rather than application JavaScript. There is no obvious runtime optimization left short of reducing the page further.
 - **Desktop 100** shows the ceiling when the CPU and network are not throttled.
-- **These are lab numbers.** No field data exists because the site is not deployed.
+- **These are lab numbers.** No field data exists yet because the site was only recently deployed.
 
 The slowest mobile run was Onyx Storm at 86. Mobile lab scores vary with page composition and run-to-run noise; that page carries a long FAQ and spoiler surface. A future pass could test a smaller initial CSS payload or defer non-critical article styles, but the current result is acceptable for a content site and should be rechecked on the live host before optimizing further.
 
@@ -421,16 +423,16 @@ The detailed per-page evidence is in [`docs/seo-checklist-log.md`](./seo-checkli
 
 ## 14. Launch checklist
 
-The build is complete, but the site is not launch-ready until these placeholders are replaced.
+The deployment and contact configuration are complete. The remaining launch items are:
 
-1. **Set the production origin.** Update `site` in `astro.config.mjs`. It currently points to `https://empyreanclub.com`. Rebuild and re-run `npm run audit:html` afterward.
-2. **Replace the contact endpoint.** In `src/pages/contact.astro`, replace `https://formspree.io/f/your-form-id` with the live Formspree URL. Test a real submission.
-3. **Replace the contact email.** Update `SITE.email` in `src/data/site.ts` and the visible contact/privacy wording.
+1. **Custom domain.** The site currently uses `https://empyrean-club-theta.vercel.app`. Attach the branded domain and set `SITE_URL` when it is ready; canonicals, `robots.txt`, and the sitemap follow the configured origin.
+2. **Contact endpoint.** Done: `https://formspree.io/f/xoedgqdo` is live and accepted a test submission.
+3. **Contact email.** Done: `SITE.email` and the contact/privacy copy use `yashvisatote4@gmail.com`.
 4. **Add verification values.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host environment. Do not commit real codes. Empty values correctly omit the tags.
-5. **Deploy and verify redirects.** Confirm HTTPS, the apex canonical host, and the `www` → apex 301. Update `netlify.toml` if the domain differs.
-6. **Submit the sitemap.** Add `https://<domain>/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.
-7. **Re-run the live audits.** Run the link checker and Lighthouse against the deployed host. Local preview results are not a substitute for live measurement.
-8. **Check the contact form and 404.** Submit the form, follow the success/error states, and open a nonexistent URL to confirm the 404 page and its recovery links.
+5. **Verify redirects.** HTTPS and the Vercel production alias are live. Confirm the `www` → apex 301 once a custom domain is attached.
+6. **Submit the sitemap.** Add `https://empyrean-club-theta.vercel.app/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools, then resubmit after a custom domain is attached.
+7. **Re-run the live audits.** The home page scored 99 performance on live mobile Lighthouse and all 9 sitemap URLs passed a live sweep. Run the full link checker and Lighthouse suite against every deployed page.
+8. **Check the contact form and 404.** The 404 page and Formspree endpoint are verified; recheck the success/error states after any form changes.
 
 Optional, only if the project requires it: run a formal manual screen-reader pass and record the results. The automated audit is clean, but “WCAG AA compliant” is a stronger claim than “0 axe violations.”
 
@@ -494,7 +496,8 @@ That would validate the strategy: a small, trustworthy, spoiler-safe guide that 
 
 | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- |
-| Placeholder domain/contact/verification ships unchanged | Medium | High | Launch checklist in section 14; explicit warnings in README |
+| Custom domain and search verification remain unconfigured | Medium | Medium | Launch checklist in section 14; explicit warnings in README |
+| Contact form depends on Formspree free-tier availability | Low | Medium | Test submissions after changes; keep the public email as a fallback |
 | No backlink profile or domain authority | High | High | Earn links through genuine community participation; focus on long-tail intent first |
 | Search volumes are unverified | High | Medium | Treat priorities as directional; replace with Search Console and paid-tool data after launch |
 | AI overviews reduce informational clicks | Medium | Medium | Direct answers, tables, and strong brand/UX; do not rely on snippets alone |

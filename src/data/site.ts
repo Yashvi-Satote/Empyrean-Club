@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'A spoiler-aware guide to The Empyrean',
   description:
     'A fan-made, spoiler-aware guide to Fourth Wing, Iron Flame, and Onyx Storm by Rebecca Yarros, with summaries, reading order, content notes, and FAQs.',
-  email: 'hello@empyreanclub.com',
+  email: 'yashvisatote4@gmail.com',
   author: {
     name: 'Yashvi Satote',
     role: 'Founder and editor, Empyrean Club',
