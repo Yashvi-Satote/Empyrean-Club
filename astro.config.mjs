@@ -2,10 +2,16 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// Change this to your production origin before launch. Keep trailingSlash: 'always'
-// so canonicals, internal links, and the sitemap all agree.
+// Canonical origin. SITE_URL wins when set; on Vercel, use the project's
+// production domain automatically so canonicals never point at a placeholder.
+// Keep trailingSlash: 'always' so canonicals, internal links, and the sitemap agree.
+const vercelProductionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site =
+  process.env.SITE_URL ??
+  (vercelProductionUrl ? `https://${vercelProductionUrl}` : 'https://empyreanclub.com');
+
 export default defineConfig({
-  site: 'https://empyreanclub.com',
+  site,
   trailingSlash: 'always',
   integrations: [
     mdx(),

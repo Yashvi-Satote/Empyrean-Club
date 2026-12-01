@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "A fast, spoiler-aware fan guide to the first three books of The Empyrean series by Rebecca Yarros.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

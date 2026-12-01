@@ -180,7 +180,22 @@ The site ships no client-side framework JavaScript. Fonts are self-hosted and pr
 
 ## Deployment
 
-The checked-in `netlify.toml` is ready for Netlify:
+### Vercel
+
+The repository is Vercel-ready with the default Astro preset:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node `>=22.23.4` (declared in `package.json`)
+- `astro.config.mjs` resolves the canonical origin in this order: `SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, then the local placeholder `https://empyreanclub.com`
+- On Vercel, canonicals, Open Graph URLs, `robots.txt`, and the sitemap automatically use the project’s production domain
+- Set `SITE_URL` only when using a custom domain or a different host
+
+Import the GitHub repository in the Vercel dashboard, or deploy from the CLI with `npx vercel --prod`. Add the verification variables under **Project Settings → Environment Variables**.
+
+### Netlify
+
+The checked-in `netlify.toml` is an alternative deployment path:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
@@ -190,7 +205,7 @@ The checked-in `netlify.toml` is ready for Netlify:
 
 ### Before launch
 
-1. **Set the production origin.** Update `site` in `astro.config.mjs`. The current value is the placeholder `https://empyreanclub.com`. `robots.txt` and the sitemap read from this value.
+1. **Set the production origin.** On Vercel this happens automatically through `VERCEL_PROJECT_PRODUCTION_URL`; set `SITE_URL` for a custom domain. The local fallback remains the placeholder `https://empyreanclub.com`. `robots.txt` and the sitemap read from this value.
 2. **Replace the contact endpoint.** In `src/pages/contact.astro`, replace `https://formspree.io/f/your-form-id` with the live Formspree form URL.
 3. **Replace the contact email.** Update `SITE.email` in `src/data/site.ts` and the placeholder wording on the contact and privacy pages.
 4. **Add verification codes.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host's environment settings. The tags are emitted only when the values exist. See `.env.example`.
