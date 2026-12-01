@@ -326,6 +326,7 @@ Checked on December 1, 2026 against `https://empyrean-club-theta.vercel.app`.
 | Home page | PASS | HTTP 200; title `Empyrean Club \| Fourth Wing, Iron Flame & Onyx Storm` |
 | Canonical origin | PASS | `<link rel="canonical">` and `og:url` use `https://empyrean-club-theta.vercel.app/` |
 | Book and contact routes | PASS | `/fourth-wing/` and `/contact/` return HTTP 200 |
+| Contact page form action | PASS | Live `/contact/` posts to `https://formspree.io/f/xoedgqdo`; public email is `yashvisatote4@gmail.com`; no placeholder text remains |
 | `robots.txt` | PASS | HTTP 200; sitemap line uses the Vercel host; `/404` disallowed |
 | Sitemap index and URL set | PASS | `/sitemap-index.xml` and `/sitemap-0.xml` return HTTP 200; entries use the Vercel host |
 | 404 handling | PASS | `/does-not-exist-xyz` returns HTTP 404 |
@@ -333,7 +334,7 @@ Checked on December 1, 2026 against `https://empyrean-club-theta.vercel.app`.
 | Asset caching | PASS | `/_astro/*.css` returns `Cache-Control: public, max-age=31536000, immutable` |
 | Sitemap URL sweep | PASS | All 9 URLs return HTTP 200 with matching canonicals and exactly one H1 |
 | Live Lighthouse mobile (home) | PASS | Performance 99, Accessibility 100, Best Practices 100, SEO 100; LCP 1.9 s, CLS 0, TBT 65 ms |
-| GitHub auto-deploy | PASS | `main` push deployed as `dpl_EqH6Hj1Wvu8Rvknpb9WZT2dtgagn` in 21 s and aliased to `https://empyrean-club-theta.vercel.app` |
+| GitHub auto-deploy | PASS | `main` pushes deploy automatically; latest `dpl_5mC2JYZPDtzB7LGb9qC5VsJXiytz` was ready in 18 s and aliased to `https://empyrean-club-theta.vercel.app` |
 | Contact form delivery | PASS | `https://formspree.io/f/xoedgqdo` accepted a test submission and returned `{"ok":true}`; public email is `yashvisatote4@gmail.com` |
 
 ## 15. Evidence index
