@@ -296,7 +296,7 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 - [ ] Submit `sitemap-index.xml` in Search Console and Bing Webmaster Tools.
 - [ ] Re-run the full link checker and Lighthouse suite against the live host.
 - [ ] Verify that `www` redirects to the canonical host once a custom domain exists, and that TLS/HTTP→HTTPS redirects behave.
-- [ ] Connect the GitHub repository in Vercel for automatic deployments. The CLI `vercel git connect` requires the Vercel GitHub integration to be installed first.
+- [x] Connect the GitHub repository in Vercel for automatic deployments. Pushes to `main` now deploy to production automatically.
 - [ ] Run a formal manual screen-reader pass if the project requires a WCAG conformance statement.
 - [ ] Replace the directional keyword priorities with measured volume and Search Console data once available.
 - [ ] Address the two moderate dev-only npm advisories when `linkinator` ships an updated glob/minimatch chain; do not force a breaking downgrade.
@@ -313,7 +313,7 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 4. **Verification codes.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host, not in the repository. Empty values correctly omit the tags.
 5. **Sitemap submission.** Submit `https://empyrean-club-theta.vercel.app/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools, then resubmit after a custom domain is attached.
 6. **Live re-audit.** `npm run links` and Lighthouse were run against `localhost:4321`. Re-run them against the live host, where compression, HTTP/2, and CDN behavior may change the performance numbers.
-7. **Automatic deployments.** The first deploy came from the CLI. Connect the GitHub repository in Vercel after installing the Vercel GitHub integration so pushes to `main` deploy automatically.
+7. **Automatic deployments.** Enabled. The GitHub repository is connected to the Vercel project, the production branch is `main`, and pushes deploy automatically.
 8. **Dependency advisories.** `npm audit --omit=dev` is clean. The two moderate advisories are in the dev-only link checker. Track the upstream fix rather than applying `npm audit fix --force`.
 
 ## 14. Post-deploy verification
@@ -333,7 +333,7 @@ Checked on December 1, 2026 against `https://empyrean-club-theta.vercel.app`.
 | Asset caching | PASS | `/_astro/*.css` returns `Cache-Control: public, max-age=31536000, immutable` |
 | Sitemap URL sweep | PASS | All 9 URLs return HTTP 200 with matching canonicals and exactly one H1 |
 | Live Lighthouse mobile (home) | PASS | Performance 99, Accessibility 100, Best Practices 100, SEO 100; LCP 1.9 s, CLS 0, TBT 65 ms |
-| GitHub auto-deploy | PENDING | Repository is public; `vercel git connect` failed until the Vercel GitHub integration is installed on the account |
+| GitHub auto-deploy | PASS | `main` push deployed as `dpl_EqH6Hj1Wvu8Rvknpb9WZT2dtgagn` in 21 s and aliased to `https://empyrean-club-theta.vercel.app` |
 | Contact form delivery | PENDING | The form still posts to the Formspree placeholder `your-form-id` |
 
 ## 15. Evidence index
