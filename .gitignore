@@ -27,3 +27,7 @@ linkinator-report.*
 Thumbs.db
 .vscode/
 .idea/
+
+.vercel
+.env*
+!.env.example

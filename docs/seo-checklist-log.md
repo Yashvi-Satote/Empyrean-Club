@@ -5,9 +5,10 @@
 **Build under test:** Astro 7.4.13 static output (`dist/`)
 **Runtime:** Node.js 24.19.0, npm 11.17.0
 **Preview host:** `http://localhost:4321`
+**Live host:** `https://empyrean-club-theta.vercel.app`
 **Overall verdict:** **PASS for the implemented scope**, with documented launch placeholders. No content, technical, accessibility, or performance failures remain. The placeholders are configuration items, not implementation defects.
 
-> The site has not been deployed. Every result below comes from the local production build served by `astro preview`. Mobile Lighthouse numbers are lab estimates from that local server, not field data.
+> The site is deployed on Vercel. The audit results in sections 1–13 come from the local production build served by `astro preview`; section 14 records the post-deploy smoke test against the live host. Mobile Lighthouse numbers remain lab estimates, not field data.
 
 ## 1. How to reproduce
 
@@ -284,13 +285,18 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 
 ### PARTIAL — launch configuration, not implementation defects
 
-- [ ] Replace the placeholder production origin in `astro.config.mjs`.
+- [x] Make the production origin host-aware. `astro.config.mjs` uses `SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then the local placeholder.
+- [x] Deploy the site. Production is live at `https://empyrean-club-theta.vercel.app`.
+- [x] Verify the live origin. Canonicals, OG URLs, `robots.txt`, and the sitemap use the Vercel production host.
+- [x] Verify security and cache headers on the live host.
+- [ ] Attach a custom domain and set `SITE_URL` if the branded host should replace the Vercel host.
 - [ ] Replace the Formspree endpoint in `src/pages/contact.astro`.
 - [ ] Replace `hello@empyreanclub.com` in `src/data/site.ts` and the contact/privacy copy.
 - [ ] Set Google and Bing verification values in the host environment.
-- [ ] Deploy, then submit `sitemap-index.xml` in Search Console and Bing Webmaster Tools.
-- [ ] Re-run the link checker and Lighthouse against the live host.
-- [ ] Verify that `www` redirects to the canonical host and that TLS/HTTP→HTTPS redirects behave.
+- [ ] Submit `sitemap-index.xml` in Search Console and Bing Webmaster Tools.
+- [ ] Re-run the full link checker and Lighthouse suite against the live host.
+- [ ] Verify that `www` redirects to the canonical host once a custom domain exists, and that TLS/HTTP→HTTPS redirects behave.
+- [ ] Connect the GitHub repository in Vercel for automatic deployments. The CLI `vercel git connect` requires the Vercel GitHub integration to be installed first.
 - [ ] Run a formal manual screen-reader pass if the project requires a WCAG conformance statement.
 - [ ] Replace the directional keyword priorities with measured volume and Search Console data once available.
 - [ ] Address the two moderate dev-only npm advisories when `linkinator` ships an updated glob/minimatch chain; do not force a breaking downgrade.
@@ -301,16 +307,34 @@ The earlier About run scored 95 and the re-run scored 98; the table uses the lat
 
 ## 13. Open items before launch
 
-1. **Production origin.** `astro.config.mjs` currently uses `https://empyreanclub.com`. Every canonical, OG URL, sitemap entry, and `robots.txt` line follows this value. Change it once, rebuild, and re-run `npm run audit:html`.
+1. **Custom domain.** The deployment currently uses `https://empyrean-club-theta.vercel.app`. Attach the branded domain and set `SITE_URL` when it is ready; every canonical, OG URL, sitemap entry, and `robots.txt` line follows the configured origin.
 2. **Contact delivery.** The form posts to `https://formspree.io/f/your-form-id`. Create the real form and replace the endpoint. Test a submission and the success/error states.
 3. **Contact email.** Replace the placeholder in `SITE.email` and in the visible contact/privacy wording.
 4. **Verification codes.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host, not in the repository. Empty values correctly omit the tags.
-5. **Sitemap submission.** Submit `https://<domain>/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools after the first successful deploy.
+5. **Sitemap submission.** Submit `https://empyrean-club-theta.vercel.app/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools, then resubmit after a custom domain is attached.
 6. **Live re-audit.** `npm run links` and Lighthouse were run against `localhost:4321`. Re-run them against the live host, where compression, HTTP/2, and CDN behavior may change the performance numbers.
-7. **Redirect check.** The `www` redirect is configured for `www.empyreanclub.com`. Update it if the launch domain differs.
+7. **Automatic deployments.** The first deploy came from the CLI. Connect the GitHub repository in Vercel after installing the Vercel GitHub integration so pushes to `main` deploy automatically.
 8. **Dependency advisories.** `npm audit --omit=dev` is clean. The two moderate advisories are in the dev-only link checker. Track the upstream fix rather than applying `npm audit fix --force`.
 
-## 14. Evidence index
+## 14. Post-deploy verification
+
+Checked on December 1, 2026 against `https://empyrean-club-theta.vercel.app`.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Production deployment | PASS | Vercel deployment `dpl_3uTQ6JnPF5UxdtY4HwzPovSLAXHx`, state `READY`, target `production` |
+| Home page | PASS | HTTP 200; title `Empyrean Club \| Fourth Wing, Iron Flame & Onyx Storm` |
+| Canonical origin | PASS | `<link rel="canonical">` and `og:url` use `https://empyrean-club-theta.vercel.app/` |
+| Book and contact routes | PASS | `/fourth-wing/` and `/contact/` return HTTP 200 |
+| `robots.txt` | PASS | HTTP 200; sitemap line uses the Vercel host; `/404` disallowed |
+| Sitemap index and URL set | PASS | `/sitemap-index.xml` and `/sitemap-0.xml` return HTTP 200; entries use the Vercel host |
+| 404 handling | PASS | `/does-not-exist-xyz` returns HTTP 404 |
+| Security headers | PASS | `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and `X-Frame-Options` present |
+| Asset caching | PASS | `/_astro/*.css` returns `Cache-Control: public, max-age=31536000, immutable` |
+| GitHub auto-deploy | PENDING | Repository is public; `vercel git connect` failed until the Vercel GitHub integration is installed on the account |
+| Contact form delivery | PENDING | The form still posts to the Formspree placeholder `your-form-id` |
+
+## 15. Evidence index
 
 | Artifact | Location | Purpose |
 | --- | --- | --- |

@@ -4,7 +4,7 @@ An independent, spoiler-aware fan guide to the first three books of **The Empyre
 
 The site is a static Astro build with original editorial writing, a black-and-gold visual system, practical content notes, a clear reading order, and a strict spoiler policy. It is not affiliated with the author, publisher, or any rights holder.
 
-> **Project status:** complete local build and audit. The production domain, contact form endpoint, contact email, and Search Console/Bing verification values are placeholders and must be replaced before launch. See [Deployment](#deployment) and [Known limitations](#known-limitations).
+> **Project status:** deployed to Vercel at <https://empyrean-club-theta.vercel.app>. The contact form endpoint, contact email, custom domain, and Search Console/Bing verification values remain launch placeholders. See [Deployment](#deployment) and [Known limitations](#known-limitations).
 
 ## What is included
 
@@ -182,10 +182,15 @@ The site ships no client-side framework JavaScript. Fonts are self-hosted and pr
 
 ### Vercel
 
-The repository is Vercel-ready with the default Astro preset:
+**Live production site:** <https://empyrean-club-theta.vercel.app>
+**Vercel project:** `empyrean-club` (scope `yashvisatote4-6030`)
 
+The deployment uses an explicit Astro preset:
+
+- Framework: Astro
 - Build command: `npm run build`
 - Output directory: `dist`
+- Install command: `npm install`
 - Node `>=22.23.4` (declared in `package.json`)
 - `astro.config.mjs` resolves the canonical origin in this order: `SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, then the local placeholder `https://empyreanclub.com`
 - On Vercel, canonicals, Open Graph URLs, `robots.txt`, and the sitemap automatically use the project’s production domain
@@ -193,7 +198,7 @@ The repository is Vercel-ready with the default Astro preset:
 - `vercel.json` adds security headers and immutable caching for `/_astro/*` and `/fonts/*`
 - `.vercelignore` keeps local audit output and build artifacts out of the upload
 
-Import the GitHub repository in the Vercel dashboard, or deploy from the CLI with `npx vercel --prod`. Add the verification variables under **Project Settings → Environment Variables**.
+Deploy from the CLI with `npx vercel --prod`. The first production deployment was created from the CLI. To deploy automatically on every push, connect the GitHub repository in the Vercel dashboard; the CLI `vercel git connect` command requires the Vercel GitHub integration to be installed on the account first. Add the verification variables under **Project Settings → Environment Variables**.
 
 ### Netlify
 
@@ -207,7 +212,7 @@ The checked-in `netlify.toml` is an alternative deployment path:
 
 ### Before launch
 
-1. **Set the production origin.** On Vercel this happens automatically through `VERCEL_PROJECT_PRODUCTION_URL`; set `SITE_URL` for a custom domain. The local fallback remains the placeholder `https://empyreanclub.com`. `robots.txt` and the sitemap read from this value.
+1. **Set the production origin.** This deployment already uses `VERCEL_PROJECT_PRODUCTION_URL`, so canonicals, `robots.txt`, and the sitemap point to `https://empyrean-club-theta.vercel.app`. Set `SITE_URL` when a custom domain is ready; the local fallback remains the placeholder `https://empyreanclub.com`.
 2. **Replace the contact endpoint.** In `src/pages/contact.astro`, replace `https://formspree.io/f/your-form-id` with the live Formspree form URL.
 3. **Replace the contact email.** Update `SITE.email` in `src/data/site.ts` and the placeholder wording on the contact and privacy pages.
 4. **Add verification codes.** Set `PUBLIC_GOOGLE_SITE_VERIFICATION` and `PUBLIC_BING_SITE_VERIFICATION` in the host's environment settings. The tags are emitted only when the values exist. See `.env.example`.
@@ -226,15 +231,16 @@ The checked-in `netlify.toml` is an alternative deployment path:
 | Lighthouse mobile | Performance 86–98; Accessibility 100; Best Practices 100; SEO 100 |
 | Lighthouse desktop | Performance 100; Accessibility 100; Best Practices 100; SEO 100 |
 | Layout checks | No horizontal overflow at 360 px on all nine indexable pages |
+| Post-deploy smoke test | Home, book, contact, robots, sitemap, and 404 return expected statuses; canonical/OG/robots/sitemap use the Vercel host; security and cache headers present |
 | Dependency audit | 2 moderate dev-only advisories in `linkinator`'s glob/minimatch chain; no runtime dependency exposure |
 
 ## Known limitations
 
 - **Search volumes are not verified.** The keyword research uses Google autocomplete and observed SERP evidence, not a paid volume tool. Treat the priority order as directional, not as measured demand.
-- **The production domain is a placeholder.** Canonicals, OG URLs, robots, and the sitemap point to `https://empyreanclub.com` until the real origin is configured.
+- **A custom domain is not configured.** The live site uses the Vercel production host `https://empyrean-club-theta.vercel.app`, and canonicals, OG URLs, robots, and the sitemap follow that host. Set `SITE_URL` or attach a custom domain before submitting the site as a branded property.
 - **The contact form is a template.** The Formspree ID and contact email are placeholders; the form will not deliver until they are replaced.
 - **Search Console and Bing verification are not configured.** The meta tags are environment-driven and intentionally omitted from the local build.
-- **The site is not deployed.** All audits ran against a local production preview. Mobile performance and TBT should be rechecked on the live host, where compression and a CDN may improve results.
+- **Live performance has not been fully re-audited.** The deployment passed smoke tests, but the Lighthouse and link-checker results above come from the local production preview. Re-run them against the live host, where compression and the CDN may change the numbers.
 - **Scope is intentionally limited to the first three books.** Later releases, fan theories, merchandise, and speculative future-book news are out of scope. The official author page is the source of truth for publication updates.
 - **Two moderate npm advisories remain in a dev-only link-checking dependency.** They are not part of the deployed static output.
 
