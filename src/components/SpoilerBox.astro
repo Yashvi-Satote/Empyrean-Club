@@ -1,0 +1,20 @@
+---
+interface Props {
+  title?: string;
+  id?: string;
+}
+
+const { title = 'Open the spoiler section', id } = Astro.props;
+---
+
+<details class="spoiler-box" id={id}>
+  <summary>
+    <span class="flex flex-col gap-0.5">
+      <span class="text-[0.6rem] font-semibold tracking-[0.18em] text-sage">Spoilers ahead</span>
+      <span>{title}</span>
+    </span>
+  </summary>
+  <div class="spoiler-box-content">
+    <slot />
+  </div>
+</details>

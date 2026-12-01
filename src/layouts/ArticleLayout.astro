@@ -1,0 +1,290 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { SITE, type Book, type RelatedLink } from '../data/site';
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Breadcrumb {
+  name: string;
+  href: string;
+}
+
+interface BookNavigation {
+  previous?: Book;
+  next?: Book;
+}
+
+interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  excerpt: string;
+  publishDate: Date;
+  updatedDate: Date;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  ogImage: string;
+  schemaType: 'Article' | 'Book';
+  book?: Book;
+  bookNavigation?: BookNavigation;
+  headings: Heading[];
+  faq: FAQItem[];
+  related: RelatedLink[];
+  readingTime: number;
+  breadcrumbs: Breadcrumb[];
+}
+
+const {
+  title,
+  h1,
+  description,
+  excerpt,
+  publishDate,
+  updatedDate,
+  primaryKeyword,
+  secondaryKeywords,
+  ogImage,
+  schemaType,
+  book,
+  bookNavigation,
+  headings,
+  faq,
+  related,
+  readingTime,
+  breadcrumbs,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://empyreanclub.com');
+const pageUrl = new URL(Astro.url.pathname, site).toString();
+const imageUrl = new URL(ogImage, site).toString();
+const isoPublished = publishDate.toISOString();
+const isoUpdated = updatedDate.toISOString();
+
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const updatedLabel = dateFormatter.format(updatedDate);
+const publishedLabel = dateFormatter.format(publishDate);
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const articleSchema = {
+  '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  headline: h1,
+  description,
+  datePublished: isoPublished,
+  dateModified: isoUpdated,
+  inLanguage: 'en',
+  author: {
+    '@type': 'Person',
+    name: SITE.author.name,
+    url: new URL('/about/', site).toString(),
+  },
+  publisher: {
+    '@id': `${site.origin}/#organization`,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
+  },
+  image: {
+    '@type': 'ImageObject',
+    url: imageUrl,
+    width: 1200,
+    height: 630,
+  },
+  articleSection: 'The Empyrean',
+  keywords: [primaryKeyword, ...secondaryKeywords].join(', '),
+};
+
+const bookSchema = book
+  ? {
+      '@type': 'Book',
+      '@id': `${pageUrl}#book`,
+      name: book.title,
+      description: book.description,
+      url: pageUrl,
+      datePublished: book.isoDate,
+      bookFormat: 'https://schema.org/Hardcover',
+      inLanguage: 'en',
+      author: {
+        '@type': 'Person',
+        name: 'Rebecca Yarros',
+        url: 'https://rebeccayarros.com/',
+      },
+      isPartOf: {
+        '@type': 'BookSeries',
+        name: 'The Empyrean',
+        url: new URL('/the-empyrean-series/', site).toString(),
+      },
+      position: book.order,
+      image: imageUrl,
+    }
+  : null;
+
+const schemas = [faqSchema, schemaType === 'Book' && bookSchema ? bookSchema : articleSchema];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={ogImage}
+  imageAlt={`${h1} — Empyrean Club`}
+  type="article"
+  publishedTime={publishDate}
+  modifiedTime={updatedDate}
+  keywords={[primaryKeyword, ...secondaryKeywords]}
+  breadcrumbs={breadcrumbs}
+  schemas={schemas}
+>
+  <div class="page-hero">
+    <div class="container-page relative">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="max-w-4xl">
+        <p class="eyebrow">{primaryKeyword}</p>
+        <h1 class="mt-4 font-display text-[length:clamp(2rem,5vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-cream">
+          {h1}
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{excerpt}</p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+          <span>By <a class="font-semibold text-cream underline decoration-gold/40 underline-offset-2 hover:text-gold-light" href="/about/">{SITE.author.name}</a></span>
+          <span class="text-gold/45" aria-hidden="true">•</span>
+          <span>Published <time datetime={publishDate.toISOString()}>{publishedLabel}</time></span>
+          <span class="text-gold/45" aria-hidden="true">•</span>
+          <span>Last reviewed <time datetime={updatedDate.toISOString()}>{updatedLabel}</time></span>
+          <span class="text-gold/45" aria-hidden="true">•</span>
+          <span>{readingTime} min read</span>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-[0.7rem] text-muted/90">
+          <span class="inline-flex items-center gap-1.5 text-sage">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L20 6V12C20 16.4 16.6 20 12 21C7.4 20 4 16.4 4 12V6L12 3Z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M8.5 12L11 14.5L15.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Spoilers fenced off
+          </span>
+          <span class="text-gold/40" aria-hidden="true">•</span>
+          <span>
+            Release details checked against the
+            <a
+              class="text-gold-light underline decoration-gold/35 underline-offset-2 hover:text-parchment"
+              href={SITE.officialAuthorUrl}
+              target="_blank"
+              rel="noopener noreferrer">official author page</a>.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-page py-10 sm:py-14">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
+      <aside class="order-first lg:order-last">
+        <TableOfContents headings={headings} />
+      </aside>
+
+      <article class="min-w-0">
+        <div class="article-content">
+          <slot />
+        </div>
+
+        <FAQ items={faq} />
+
+        {
+          bookNavigation && (
+            <nav class="mt-12 border-y border-gold/20 py-6" aria-label="Book navigation">
+              <div class="grid gap-4 sm:grid-cols-3 sm:items-center">
+                {bookNavigation.previous ? (
+                  <a class="group" href={bookNavigation.previous.href}>
+                    <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted">
+                      ← Previous book
+                    </span>
+                    <span class="mt-1 block font-display text-lg text-cream group-hover:text-gold-light">
+                      {bookNavigation.previous.title}
+                    </span>
+                  </a>
+                ) : (
+                  <span class="hidden sm:block" aria-hidden="true"></span>
+                )}
+
+                <a class="text-center text-sm font-semibold text-gold-light hover:text-parchment" href="/empyrean-series-reading-order/">
+                  Full reading order
+                </a>
+
+                {bookNavigation.next ? (
+                  <a class="group sm:text-right" href={bookNavigation.next.href}>
+                    <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted">
+                      Next book →
+                    </span>
+                    <span class="mt-1 block font-display text-lg text-cream group-hover:text-gold-light">
+                      {bookNavigation.next.title}
+                    </span>
+                  </a>
+                ) : (
+                  <span class="hidden sm:block" aria-hidden="true"></span>
+                )}
+              </div>
+            </nav>
+          )
+        }
+
+        <RelatedPosts links={related} />
+
+        <section class="author-box mt-12" aria-labelledby="author-heading">
+          <div class="avatar-mark" aria-hidden="true">YS</div>
+          <div>
+            <p class="eyebrow">About the author</p>
+            <h2 id="author-heading" class="mt-1 font-display text-xl font-semibold text-cream">
+              {SITE.author.name}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{SITE.author.bio}</p>
+            <a class="mt-3 inline-block text-sm font-semibold text-gold-light hover:text-parchment" href="/about/">
+              Read the editorial policy <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <p class="mt-8 text-xs leading-relaxed text-muted/70">
+          Release dates and official content notes are checked against
+          <a
+            class="text-gold-light underline decoration-gold/30 underline-offset-2 hover:text-parchment"
+            href={SITE.officialAuthorUrl}
+            target="_blank"
+            rel="noopener noreferrer">rebeccayarros.com/empyrean</a
+          >. This guide is original editorial writing and is not approved or sponsored by the author or publisher. Plot details may vary by edition.
+        </p>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

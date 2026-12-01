@@ -1,0 +1,46 @@
+---
+import BookCover from './BookCover.astro';
+import type { Book } from '../data/site';
+
+interface Props {
+  book: Book;
+  featured?: boolean;
+}
+
+const { book, featured = false } = Astro.props;
+const accent = book.accent as 'violet' | 'flame' | 'storm';
+---
+
+<article
+  class:list={[
+    'book-card glow-card group relative flex h-full flex-col overflow-hidden rounded-sm border bg-surface/85 p-5 shadow-gold sm:p-6',
+    featured && 'lg:flex-row lg:items-center lg:gap-7 lg:p-7',
+  ]}
+>
+  <div class:list={['mx-auto w-full max-w-[12.5rem] shrink-0', featured && 'lg:mx-0 lg:w-[10.5rem]']}>
+    <BookCover title={book.title} order={book.order} accent={accent} />
+  </div>
+
+  <div class:list={['mt-6 flex flex-1 flex-col', featured && 'lg:mt-0']}>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="tag">Book {book.order}</span>
+      <span class="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted">
+        {book.releaseDate}
+      </span>
+    </div>
+
+    <h3 class="mt-3 font-display text-[1.35rem] font-semibold leading-tight text-cream">
+      <a class="after:absolute after:inset-0 hover:text-gold-light" href={book.href}>
+        {book.title}
+      </a>
+    </h3>
+    <p class="mt-3 text-sm leading-relaxed text-muted">{book.pitch}</p>
+
+    <div class="mt-auto flex items-center justify-between gap-4 pt-6">
+      <span class="text-[0.68rem] uppercase tracking-[0.14em] text-muted/70">
+        Spoiler-free first
+      </span>
+      <span class="text-sm font-semibold text-gold-light" aria-hidden="true">Read the guide →</span>
+    </div>
+  </div>
+</article>

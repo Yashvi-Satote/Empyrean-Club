@@ -1,0 +1,196 @@
+---
+import FAQ from '../components/FAQ.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../data/site';
+
+const title = 'Contact Empyrean Club: Corrections & Questions';
+const description =
+  'Contact Empyrean Club with a correction, a content-note question, or feedback on the Empyrean reading guides. Use the accessible form or email directly.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+
+const faq = [
+  {
+    question: 'How quickly will I get a reply?',
+    answer:
+      'This is a small fan project, so replies usually take a few days. Corrections about a factual error, a broken link, or an accessibility issue are prioritised over general feedback.',
+  },
+  {
+    question: 'Can I request a spoiler-free detail?',
+    answer:
+      'Yes. Tell me which book you have finished and what you need to know. I can point you to the spoiler-free part of a guide or answer without revealing later events.',
+  },
+  {
+    question: 'Can I send a review copy or partnership request?',
+    answer:
+      'The site is a course project and a personal fan guide, not a review outlet. It does not currently accept review copies, sponsored posts, or affiliate partnerships.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, Astro.site ?? 'https://empyreanclub.com')}#faq`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const contactSchema = {
+  '@type': 'ContactPage',
+  '@id': `${new URL(Astro.url.pathname, Astro.site ?? 'https://empyreanclub.com')}#contact`,
+  name: title,
+  description,
+};
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  h1="Contact Empyrean Club"
+  eyebrow="Corrections, questions, and friendly notes"
+  intro="Found a factual error, a broken link, or a content note that needs more detail? Send it here. Please do not include spoilers for books you have not finished."
+  image="/og/og-contact.webp"
+  keywords={['contact Empyrean Club', 'Empyrean Club corrections', 'Empyrean Club email']}
+  breadcrumbs={breadcrumbs}
+  schemas={[contactSchema, faqSchema]}
+>
+  <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+    <div>
+      <h2>Send a message</h2>
+      <form
+        class="mt-5 space-y-5"
+        action="https://formspree.io/f/your-form-id"
+        method="POST"
+      >
+        <input type="hidden" name="_subject" value="Empyrean Club website message" />
+        <input
+          class="hidden"
+          type="text"
+          name="_gotcha"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <div>
+          <label class="form-label" for="name">Your name</label>
+          <input
+            class="form-field"
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="name-help"
+          />
+          <p class="form-help" id="name-help">A first name is enough.</p>
+        </div>
+
+        <div>
+          <label class="form-label" for="email">Email address</label>
+          <input
+            class="form-field"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+            aria-describedby="email-help"
+          />
+          <p class="form-help" id="email-help">Used only to reply to this message.</p>
+        </div>
+
+        <div>
+          <label class="form-label" for="topic">What is this about?</label>
+          <select class="form-field" id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option value="correction">Factual correction</option>
+            <option value="accessibility">Accessibility issue</option>
+            <option value="content-note">Content note question</option>
+            <option value="broken-link">Broken link</option>
+            <option value="feedback">General feedback</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label" for="message">Message</label>
+          <textarea
+            class="form-field min-h-40 resize-y"
+            id="message"
+            name="message"
+            rows="6"
+            required
+            aria-describedby="message-help"
+          ></textarea>
+          <p class="form-help" id="message-help">
+            Tell me the page and the detail that needs checking. Avoid untagged spoilers.
+          </p>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <input
+            class="mt-1 h-4 w-4 shrink-0 accent-gold"
+            id="consent"
+            name="consent"
+            type="checkbox"
+            value="yes"
+            required
+            aria-describedby="consent-help"
+          />
+          <div>
+            <label class="text-sm leading-relaxed text-muted" for="consent">
+              I understand that this message will be sent through a third-party form provider and
+              that the site will use my email address to reply.
+            </label>
+            <p class="form-help" id="consent-help">
+              Read the <a href="/privacy-policy/">privacy policy</a> for the plain-language version.
+            </p>
+          </div>
+        </div>
+
+        <button class="btn-gold w-full sm:w-auto" type="submit">Send message</button>
+      </form>
+
+      <p class="mt-4 text-xs leading-relaxed text-muted/75">
+        Form endpoint placeholder: the production Formspree ID must be added before launch. See the
+        README setup notes.
+      </p>
+    </div>
+
+    <aside class="border-l border-gold/20 pl-5 lg:pl-8">
+      <h2 class="!mt-0">Prefer email?</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        Write to
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. This is a placeholder address for the
+        course project; replace it with the live contact address before publishing.
+      </p>
+
+      <h2 class="mt-8">What to include</h2>
+      <ul class="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+        <li>The page URL.</li>
+        <li>The exact sentence or detail that is wrong.</li>
+        <li>Your source, if you have one.</li>
+        <li>Which book you have finished, if the question involves spoilers.</li>
+      </ul>
+
+      <h2 class="mt-8">Copyright note</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        Empyrean Club is an unofficial fan site. It does not host or distribute book text, cover art,
+        or publisher materials. Rights holders can use this form to flag a concern.
+      </p>
+    </aside>
+  </div>
+
+  <FAQ
+    items={faq}
+    title="Contact questions"
+    intro="A few practical notes before you hit send."
+    id="contact-faq"
+  />
+</PageLayout>

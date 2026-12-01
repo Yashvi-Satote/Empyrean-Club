@@ -1,0 +1,64 @@
+---
+interface Props {
+  title: string;
+  author?: string;
+  order: number;
+  accent?: 'violet' | 'flame' | 'storm';
+  kicker?: string;
+  class?: string;
+}
+
+const {
+  title,
+  author = 'Rebecca Yarros',
+  order,
+  accent = 'violet',
+  kicker = `Book ${order}`,
+  class: className = '',
+} = Astro.props;
+
+const roman = ['', 'I', 'II', 'III'][order] ?? String(order);
+---
+
+<div
+  class:list={['book-cover', `book-cover--${accent}`, className]}
+  aria-hidden="true"
+>
+  <div class="relative z-10 flex flex-col items-center gap-1">
+    <span class="book-cover-kicker">The Empyrean · {kicker}</span>
+    <span class="mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.26em] text-gold/85"
+      >{roman}</span
+    >
+  </div>
+
+  <div class="relative z-10 flex flex-col items-center gap-3">
+    {
+      accent === 'violet' && (
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 6L37 24L55 32L37 40L32 58L27 40L9 32L27 24L32 6Z" stroke="currentColor" stroke-width="1.4" class="text-gold/70" />
+        </svg>
+      )
+    }
+    {
+      accent === 'flame' && (
+        <svg width="42" height="52" viewBox="0 0 48 60" fill="none" aria-hidden="true">
+          <path d="M24 4C30 18 38 24 36 36C34 48 24 56 14 52C4 48 8 32 16 26C14 34 18 38 22 40C18 26 20 16 24 4Z" stroke="currentColor" stroke-width="1.4" class="text-gold/75" />
+        </svg>
+      )
+    }
+    {
+      accent === 'storm' && (
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 5V53M16 20L32 36L48 20M12 31L32 51L52 31" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="text-gold/75" />
+          <path d="M32 36L39 44L32 53L25 44L32 36Z" fill="currentColor" class="text-gold/40" />
+        </svg>
+      )
+    }
+    <h3 class="book-cover-title">{title}</h3>
+  </div>
+
+  <div class="relative z-10 flex flex-col items-center gap-1.5">
+    <span class="h-px w-12 bg-gold/60"></span>
+    <span class="book-cover-author">{author}</span>
+  </div>
+</div>

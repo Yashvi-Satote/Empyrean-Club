@@ -1,0 +1,343 @@
+---
+import { Image } from 'astro:assets';
+import dragonArt from '../assets/empyrean-dragon-constellation.webp';
+import BookCard from '../components/BookCard.astro';
+import FAQ from '../components/FAQ.astro';
+import WingMark from '../components/WingMark.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BOOKS, READING_ORDER, SERIES_PAGE, SITE } from '../data/site';
+
+const title = 'Empyrean Club | Fourth Wing, Iron Flame & Onyx Storm';
+const description =
+  'A spoiler-aware guide to Fourth Wing, Iron Flame, and Onyx Storm by Rebecca Yarros: summaries, reading order, content notes, and reader verdicts for readers.';
+
+const breadcrumbs = [{ name: 'Home', href: '/' }];
+
+const homeFaq = [
+  {
+    question: 'What is the Empyrean series about?',
+    answer:
+      'The Empyrean is Rebecca Yarros’s fantasy romance series about Violet Sorrengail, a bookish young woman forced into a brutal war college for dragon riders. The first three books are Fourth Wing, Iron Flame, and Onyx Storm.',
+  },
+  {
+    question: 'What order should I read the Empyrean books in?',
+    answer:
+      'Read Fourth Wing first, then Iron Flame, then Onyx Storm. The books follow one continuous story and are not standalones, so publication order is the correct starting point.',
+  },
+  {
+    question: 'Is the Empyrean series spicy?',
+    answer:
+      'Yes. It is an open-door fantasy romance with explicit sexual content, alongside intense violence, death, strong language, and war. The individual book guides break down the content notes so you can decide what fits your limits.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, Astro.site ?? 'https://empyreanclub.com')}#faq`,
+  mainEntity: homeFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image="/og/og-home.webp"
+  imageAlt="Empyrean Club: a spoiler-aware guide to Fourth Wing, Iron Flame, and Onyx Storm"
+  keywords={['empyrean club', 'fourth wing', 'iron flame', 'onyx storm', 'reading order']}
+  breadcrumbs={breadcrumbs}
+  schemas={[faqSchema]}
+>
+  <section class="relative overflow-hidden border-b border-gold/15 py-14 sm:py-20 lg:py-24">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container-page relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+      <div class="relative z-10">
+        <p class="eyebrow">The Empyrean · A spoiler-aware reader's guide</p>
+        <h1 class="hero-title mt-5">
+          The <em>Empyrean</em>,<br class="hidden sm:block" />
+          without the spoilers.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          A fan-made field guide to Rebecca Yarros's dragon-rider saga. Start with
+          <em class="not-italic text-parchment">Fourth Wing</em>, understand the world, and keep the
+          biggest turns behind a clearly marked door.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn-gold" href={READING_ORDER.href}>
+            Start with the reading order
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn-ghost" href={SERIES_PAGE.href}>Explore the series</a>
+        </div>
+
+        <dl class="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 border-t border-gold/20 pt-6 sm:grid-cols-4">
+          <div>
+            <dt class="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">Books covered</dt>
+            <dd class="mt-1 font-display text-xl text-cream">3</dd>
+          </div>
+          <div>
+            <dt class="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">Published</dt>
+            <dd class="mt-1 font-display text-xl text-cream">2023–25</dd>
+          </div>
+          <div>
+            <dt class="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">Genre</dt>
+            <dd class="mt-1 font-display text-xl text-cream">Romantasy</dd>
+          </div>
+          <div>
+            <dt class="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">Spoilers</dt>
+            <dd class="mt-1 font-display text-xl text-cream">Marked</dd>
+          </div>
+        </dl>
+
+        <p class="mt-6 text-xs leading-relaxed text-muted/75">
+          Last reviewed December 1, 2026 · Release details checked against the
+          <a
+            class="text-gold-light underline decoration-gold/30 underline-offset-2 hover:text-parchment"
+            href={SITE.officialAuthorUrl}
+            target="_blank"
+            rel="noopener noreferrer">official author page</a
+          >.
+        </p>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[32rem]">
+        <div class="absolute inset-8 rounded-full border border-gold/15" aria-hidden="true"></div>
+        <div class="absolute inset-16 rounded-full border border-gold/10" aria-hidden="true"></div>
+        <Image
+          src={dragonArt}
+          alt="Original gold line-art illustration of a dragon formed from stars above an open book"
+          widths={[400, 600, 900]}
+          sizes="(min-width: 1024px) 32rem, (min-width: 640px) 60vw, 90vw"
+          width={900}
+          height={900}
+          loading="eager"
+          fetchpriority="high"
+          class="relative z-10 h-auto w-full drop-shadow-[0_24px_70px_rgba(201,162,39,0.12)]"
+        />
+        <div class="absolute bottom-4 left-0 z-20 border border-gold/30 bg-night/90 px-4 py-3 backdrop-blur-sm">
+          <p class="text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-gold">One continuous story</p>
+          <p class="mt-1 text-sm text-cream">Read in publication order.</p>
+        </div>
+        <div class="absolute right-0 top-8 z-20 hidden border border-sage/30 bg-night/90 px-4 py-3 backdrop-blur-sm sm:block">
+          <p class="text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-sage">Spoiler rule</p>
+          <p class="mt-1 text-sm text-cream">Setup first. Twists optional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-12 sm:py-16" aria-labelledby="start-here-heading">
+    <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
+      <div>
+        <p class="eyebrow">Start here</p>
+        <h2 id="start-here-heading" class="mt-3 font-display text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">
+          Three books. One order.
+        </h2>
+        <p class="mt-4 max-w-md leading-relaxed text-muted">
+          If you only remember one thing: <strong class="text-cream">Fourth Wing → Iron Flame → Onyx Storm</strong>.
+          The series is not designed to be sampled out of sequence.
+        </p>
+        <a class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:text-parchment" href={READING_ORDER.href}>
+          See the full reading order <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-3">
+        {
+          BOOKS.map((book) => (
+            <a
+              class="glow-card group flex items-center gap-3 rounded-sm border border-gold/20 bg-surface/80 p-4 hover:shadow-gold-hover"
+              href={book.href}
+            >
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/35 font-display text-sm text-gold">
+                {['I', 'II', 'III'][book.order - 1]}
+              </span>
+              <span>
+                <span class="block font-display text-[0.95rem] font-semibold text-cream group-hover:text-gold-light">
+                  {book.title}
+                </span>
+                <span class="block text-[0.68rem] uppercase tracking-[0.1em] text-muted">
+                  {book.releaseDate}
+                </span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-gold/15 bg-surface/40 py-12 sm:py-16" aria-labelledby="what-is-heading">
+    <div class="container-page">
+      <div class="grid gap-10 lg:grid-cols-[1fr_0.82fr] lg:items-start">
+        <div>
+          <p class="eyebrow">The world</p>
+          <h2 id="what-is-heading" class="mt-3 font-display text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">
+            What is The Empyrean?
+          </h2>
+          <p class="mt-5 max-w-2xl leading-relaxed text-muted">
+            The Empyrean is a fantasy romance series by Rebecca Yarros set around Basgiath War
+            College, where cadets compete to bond with dragons and join the kingdom's rider army.
+            Violet Sorrengail was meant for the quiet life of a scribe. Instead, she is pushed into
+            the Riders Quadrant, where her body is a liability, her family name is a target, and the
+            official history of the war does not add up.
+          </p>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+            The series pairs a dangerous school setting with political intrigue, found family, and a
+            central romance. It is dark, fast, and adult rather than YA. The guide keeps the
+            worldbuilding spoiler-free and points you to the content notes before you commit.
+          </p>
+          <a class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:text-parchment" href={SERIES_PAGE.href}>
+            Read the full Empyrean series guide <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="surface-card p-6">
+          <div class="flex items-center gap-3 border-b border-gold/15 pb-4">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/35 text-gold">
+              <WingMark size={24} />
+            </span>
+            <div>
+              <p class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold">Series fact file</p>
+              <p class="text-sm text-cream">The essentials, no twists</p>
+            </div>
+          </div>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex justify-between gap-4 border-b border-gold/10 pb-3">
+              <dt class="text-muted">Author</dt>
+              <dd class="text-right text-cream">Rebecca Yarros</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gold/10 pb-3">
+              <dt class="text-muted">Official series name</dt>
+              <dd class="text-right text-cream">The Empyrean</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gold/10 pb-3">
+              <dt class="text-muted">Books covered</dt>
+              <dd class="text-right text-cream">3</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gold/10 pb-3">
+              <dt class="text-muted">First book</dt>
+              <dd class="text-right text-cream">Fourth Wing</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-muted">Content level</dt>
+              <dd class="text-right text-cream">Adult, explicit</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-12 sm:py-16" aria-labelledby="books-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Explore the books</p>
+        <h2 id="books-heading" class="mt-3 font-display text-[2rem] font-semibold leading-tight text-cream sm:text-[2.5rem]">
+          Choose your entry point
+        </h2>
+        <p class="mt-3 max-w-2xl leading-relaxed text-muted">
+          Each guide begins with a spoiler-free summary and ends with a clearly labelled deep dive.
+          Read the setup, decide whether the book is for you, then open the spoilers only if you want them.
+        </p>
+      </div>
+      <div class="hidden items-center gap-2 text-xs uppercase tracking-[0.14em] text-muted sm:flex">
+        <span class="h-px w-10 bg-gold/40"></span>
+        Publication order
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {BOOKS.map((book) => <BookCard book={book} />)}
+    </div>
+  </section>
+
+  <section class="container-page pb-12 sm:pb-16" aria-labelledby="why-heading">
+    <div class="rounded-sm border border-gold/20 bg-surface/70 p-6 sm:p-8">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">Why this guide</p>
+          <h2 id="why-heading" class="mt-3 font-display text-[1.8rem] font-semibold leading-tight text-cream sm:text-[2.2rem]">
+            Built for the questions that come after the hype.
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-muted">
+            Not sure whether the series is worth the emotional damage? Start with the content notes,
+            not a plot twist.
+          </p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="border-l border-gold/40 pl-4">
+            <p class="font-display text-lg text-cream">Spoilers fenced off</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Every book page has a clean setup first and a labeled spoiler section second.</p>
+          </div>
+          <div class="border-l border-gold/40 pl-4">
+            <p class="font-display text-lg text-cream">Content notes you can use</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Violence, grief, torture, language, and sex are separated into plain-language notes.</p>
+          </div>
+          <div class="border-l border-gold/40 pl-4">
+            <p class="font-display text-lg text-cream">Original summaries</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Written for this site. No copied publisher synopses, cover art, or wiki text.</p>
+          </div>
+          <div class="border-l border-gold/40 pl-4">
+            <p class="font-display text-lg text-cream">Facts with a source</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Release dates and official warnings are checked against the author's page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gold/15 py-12 sm:py-16" aria-labelledby="latest-heading">
+    <div class="container-page grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div>
+        <p class="eyebrow">Latest update</p>
+        <h2 id="latest-heading" class="mt-3 font-display text-[1.8rem] font-semibold text-cream sm:text-[2.2rem]">
+          A small, deliberate guide — reviewed December 1, 2026
+        </h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+          The scope is the first three books only. No fan theories, no merchandise, and no unverified
+          announcements about future releases. The reading order, content notes, and FAQs are the
+          parts we maintain most often.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+        <a class="btn-ghost" href="/about/">Editorial policy</a>
+        <a class="btn-gold" href="/contact/">Send a correction</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-page">
+    <FAQ
+      items={homeFaq}
+      title="The three questions readers ask first"
+      intro="Short answers for the moment before you buy, borrow, or start reading."
+      id="home-faq"
+    />
+
+    <section class="my-14 grid gap-5 border-t border-gold/20 pt-10 sm:grid-cols-3" aria-label="Quick links">
+      <a class="glow-card rounded-sm border border-gold/20 bg-surface/70 p-5" href={SERIES_PAGE.href}>
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-gold">Series hub</span>
+        <span class="mt-2 block font-display text-lg text-cream">The Empyrean series</span>
+        <span class="mt-1 block text-sm text-muted">World, books, and content notes.</span>
+      </a>
+      <a class="glow-card rounded-sm border border-gold/20 bg-surface/70 p-5" href={READING_ORDER.href}>
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-gold">Reading order</span>
+        <span class="mt-2 block font-display text-lg text-cream">Start with book one</span>
+        <span class="mt-1 block text-sm text-muted">The sequence in one minute.</span>
+      </a>
+      <a class="glow-card rounded-sm border border-gold/20 bg-surface/70 p-5" href="/about/">
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-gold">About</span>
+        <span class="mt-2 block font-display text-lg text-cream">How this site works</span>
+        <span class="mt-1 block text-sm text-muted">Spoiler policy and disclosure.</span>
+      </a>
+    </section>
+  </div>
+</BaseLayout>

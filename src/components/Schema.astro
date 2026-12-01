@@ -1,0 +1,70 @@
+---
+interface Breadcrumb {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  breadcrumbs: Breadcrumb[];
+  schemas?: Record<string, unknown>[];
+}
+
+const { breadcrumbs, schemas = [] } = Astro.props;
+
+const site = Astro.site ?? new URL('https://empyreanclub.com');
+const origin = site.origin;
+const pageUrl = new URL(Astro.url.pathname, site).toString();
+
+const websiteId = `${origin}/#website`;
+const organizationId = `${origin}/#organization`;
+
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: `${origin}/`,
+  name: 'Empyrean Club',
+  description:
+    'An independent, spoiler-aware fan guide to the first three books of The Empyrean series by Rebecca Yarros.',
+  inLanguage: 'en',
+  publisher: { '@id': organizationId },
+};
+
+const organization = {
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: 'Empyrean Club',
+  url: `${origin}/`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${origin}/apple-touch-icon.png`,
+    width: 180,
+    height: 180,
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'Yashvi Satote',
+  },
+  description:
+    'Empyrean Club is an independent fan site and SEO course project about the first three Empyrean books.',
+};
+
+const breadcrumbList = {
+  '@type': 'BreadcrumbList',
+  '@id': `${pageUrl}#breadcrumbs`,
+  itemListElement: breadcrumbs.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: new URL(item.href, site).toString(),
+  })),
+};
+
+const graph = [website, organization, breadcrumbList, ...schemas];
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll(
+  '<',
+  '\\u003c',
+);
+---
+
+<script type="application/ld+json" set:html={json}></script>

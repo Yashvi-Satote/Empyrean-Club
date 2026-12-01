@@ -1,0 +1,43 @@
+---
+import type { RelatedLink } from '../data/site';
+
+interface Props {
+  links: RelatedLink[];
+  title?: string;
+}
+
+const { links, title = 'Keep reading' } = Astro.props;
+---
+
+<section class="mt-14" aria-labelledby="related-heading">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p class="eyebrow">Next steps</p>
+      <h2 id="related-heading" class="mt-3 font-display text-[1.7rem] font-semibold text-cream sm:text-[2rem]">
+        {title}
+      </h2>
+    </div>
+    <a class="text-sm font-semibold text-gold-light hover:text-parchment" href="/the-empyrean-series/">
+      Back to the series hub <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {
+      links.map((link) => (
+        <a
+          class="glow-card rounded-sm border border-gold/20 bg-surface/75 p-5 hover:shadow-gold-hover"
+          href={link.href}
+        >
+          <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-sage">
+            {link.label}
+          </span>
+          <span class="mt-2 block font-display text-lg font-semibold leading-snug text-cream">
+            {link.title}
+          </span>
+          <span class="mt-2 block text-sm leading-relaxed text-muted">{link.description}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>

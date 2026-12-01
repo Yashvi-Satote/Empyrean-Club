@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WingMark from '../components/WingMark.astro';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Page not found', href: '/404' },
+];
+---
+
+<BaseLayout
+  title="Page not found | Empyrean Club"
+  description="That page has flown off. Return to the Empyrean Club home page, the series guide, the reading order, or the book summaries to find what you need next."
+  image="/og-default.webp"
+  noindex={true}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="container-page flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
+    <span class="flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 text-gold">
+      <WingMark size={42} />
+    </span>
+    <p class="eyebrow mt-6">404 · Page not found</p>
+    <h1 class="mt-4 max-w-2xl font-display text-[length:clamp(2.2rem,6vw,4.4rem)] font-semibold leading-tight text-cream">
+      This page has flown off.
+    </h1>
+    <p class="mt-5 max-w-xl leading-relaxed text-muted">
+      The link may be old, or the page may have moved. The dragons are fine. Your reading order is
+      still intact.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a class="btn-gold" href="/">Back to the home page</a>
+      <a class="btn-ghost" href="/empyrean-series-reading-order/">Find the reading order</a>
+    </div>
+    <div class="mt-10 grid w-full max-w-2xl gap-3 sm:grid-cols-2">
+      <a class="glow-card rounded-sm border border-gold/20 bg-surface/70 p-4 text-left" href="/the-empyrean-series/">
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-gold">Series hub</span>
+        <span class="mt-1 block font-display text-lg text-cream">The Empyrean series</span>
+      </a>
+      <a class="glow-card rounded-sm border border-gold/20 bg-surface/70 p-4 text-left" href="/fourth-wing/">
+        <span class="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-gold">Start here</span>
+        <span class="mt-1 block font-display text-lg text-cream">Fourth Wing summary</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

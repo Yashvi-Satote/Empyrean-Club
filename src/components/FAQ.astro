@@ -1,0 +1,43 @@
+---
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FAQItem[];
+  title?: string;
+  intro?: string;
+  id?: string;
+}
+
+const {
+  items,
+  title = 'Frequently asked questions',
+  intro = 'The questions readers ask before starting this part of the series.',
+  id = 'faq',
+} = Astro.props;
+---
+
+<section class="mt-14 border-t border-gold/20 pt-10" aria-labelledby={`${id}-heading`} id={id}>
+  <p class="eyebrow">Reader questions</p>
+  <h2 id={`${id}-heading`} class="mt-3 font-display text-[1.7rem] font-semibold text-cream sm:text-[2rem]">
+    {title}
+  </h2>
+  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{intro}</p>
+
+  <div class="mt-5 divide-y divide-gold/10 border-y border-gold/10">
+    {
+      items.map((item) => (
+        <div class="faq-item">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="mt-6 text-sm text-muted">
+    Still unsure about something? <a class="font-medium text-gold-light underline decoration-gold/40 underline-offset-2 hover:text-parchment" href="/contact/">Send a correction or question</a>.
+  </p>
+</section>

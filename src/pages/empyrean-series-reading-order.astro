@@ -1,0 +1,38 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { READING_ORDER, RELATED_LINKS, SERIES_PAGE } from '../data/site';
+
+const entry = await getEntry('pages', 'empyrean-series-reading-order');
+if (!entry) throw new Error('Missing empyrean-series-reading-order content entry');
+
+const { Content, headings } = await render(entry);
+const wordCount = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.ceil(wordCount / 220));
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: SERIES_PAGE.title, href: SERIES_PAGE.href },
+  { name: READING_ORDER.title, href: READING_ORDER.href },
+];
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  h1={entry.data.h1}
+  description={entry.data.description}
+  excerpt={entry.data.excerpt}
+  publishDate={entry.data.publishDate}
+  updatedDate={entry.data.updatedDate}
+  primaryKeyword={entry.data.primaryKeyword}
+  secondaryKeywords={entry.data.secondaryKeywords}
+  ogImage={entry.data.ogImage}
+  schemaType={entry.data.schemaType}
+  headings={headings}
+  faq={entry.data.faq}
+  related={RELATED_LINKS['empyrean-series-reading-order']}
+  readingTime={readingTime}
+  breadcrumbs={breadcrumbs}
+>
+  <Content />
+</ArticleLayout>

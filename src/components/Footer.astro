@@ -1,0 +1,88 @@
+---
+import WingMark from './WingMark.astro';
+import { BOOKS, MAIN_NAV, SITE, TRUST_NAV } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer mt-20 border-t border-gold/20 bg-surface/70">
+  <div class="container-page py-14">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div>
+        <a href="/" class="inline-flex items-center gap-3" aria-label="Empyrean Club home">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 text-gold">
+            <WingMark size={26} />
+          </span>
+          <span class="font-display text-sm font-semibold uppercase tracking-[0.18em] text-cream">
+            Empyrean Club
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+          A spoiler-aware fan guide to <em class="not-italic text-parchment">The Empyrean</em> by
+          Rebecca Yarros. Original summaries, practical content notes, and a reading order that keeps
+          the twists where they belong.
+        </p>
+        <p class="mt-4 text-xs leading-relaxed text-muted/80">
+          {SITE.disclaimer}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Explore</h2>
+        <nav aria-label="Footer series links">
+          {MAIN_NAV.map((item) => <a class="footer-link" href={item.href}>{item.label}</a>)}
+        </nav>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">The books</h2>
+        <nav aria-label="Footer book links">
+          {
+            BOOKS.map((book) => (
+              <a class="footer-link" href={book.href}>
+                {book.order}. {book.title}
+                <span class="block text-[0.68rem] text-muted/65">{book.releaseDate}</span>
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Site & sources</h2>
+        <nav aria-label="Footer site links">
+          {TRUST_NAV.map((item) => <a class="footer-link" href={item.href}>{item.label}</a>)}
+          <a
+            class="footer-link"
+            href={SITE.officialAuthorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official author page <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="footer-link"
+            href={SITE.publisherUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Publisher: Entangled <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-4 border-t border-gold/15 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Empyrean Club. Fan-made and independent.</p>
+      <p>
+        Facts checked against the
+        <a
+          class="text-gold-light underline decoration-gold/40 underline-offset-2 hover:text-parchment"
+          href={SITE.officialAuthorUrl}
+          target="_blank"
+          rel="noopener noreferrer">official Empyrean page</a
+        >. Last site review: December 1, 2026.
+      </p>
+    </div>
+  </div>
+</footer>

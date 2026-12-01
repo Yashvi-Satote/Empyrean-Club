@@ -1,0 +1,157 @@
+---
+import FAQ from '../components/FAQ.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../data/site';
+
+const title = 'About Empyrean Club: Fan Site & Editorial Policy';
+const description =
+  'Meet the reader behind Empyrean Club, see the editorial and spoiler policy, and learn how this independent Empyrean fan guide is researched and updated.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+
+const faq = [
+  {
+    question: 'Is Empyrean Club an official Rebecca Yarros website?',
+    answer:
+      'No. Empyrean Club is an independent fan project and SEO course assignment. It is not affiliated with Rebecca Yarros, Entangled Publishing, Red Tower Books, or any rights holder.',
+  },
+  {
+    question: 'Does the site copy official summaries or book covers?',
+    answer:
+      'No. The summaries are written for this site. The site uses original CSS and SVG artwork instead of copyrighted cover images, and it links to the official pages for release details.',
+  },
+  {
+    question: 'How are spoilers handled?',
+    answer:
+      'Every book guide starts with a spoiler-free summary. Major plot details sit inside a collapsed spoiler box with a clear warning. Spoilers are kept out of titles, meta descriptions, and the first screen of each page.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, Astro.site ?? 'https://empyreanclub.com')}#faq`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const aboutSchema = {
+  '@type': 'AboutPage',
+  '@id': `${new URL(Astro.url.pathname, Astro.site ?? 'https://empyreanclub.com')}#about`,
+  name: title,
+  description,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'Empyrean Club',
+    founder: { '@type': 'Person', name: SITE.author.name },
+  },
+};
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  h1="About Empyrean Club"
+  eyebrow="The people behind the guide"
+  intro="A fan site with a narrow scope, a clear spoiler policy, and a healthy respect for copyright."
+  image="/og/og-about.webp"
+  keywords={['about Empyrean Club', 'Empyrean Club editorial policy', 'Empyrean Club author']}
+  breadcrumbs={breadcrumbs}
+  schemas={[aboutSchema, faqSchema]}
+>
+  <p class="quick-answer">
+    Empyrean Club is an independent fan guide to the first three books of <em>The Empyrean</em> by
+    Rebecca Yarros. It is run by <strong>{SITE.author.name}</strong>, built as a final project for an
+    SEO course, and written for readers who want honest summaries, useful content notes, and a
+    reading order without accidental spoilers.
+  </p>
+
+  <h2>Who runs the site?</h2>
+  <p>
+    I am {SITE.author.name}, a romantasy reader and SEO student. I built this site because the
+    questions I asked before starting the series were not always answered in one place: How dark
+    does it get? Is it YA? How explicit is the romance? Does the reading order actually matter? The
+    big fan wikis are useful for lore, but they are not designed for a newcomer who wants to avoid
+    the ending.
+  </p>
+  <p>
+    The site is a one-person editorial project. I write the guides, check the release details, and
+    keep the scope deliberately small. It is a fan site, not a news site. The goal is to be useful
+    before a reader starts a book, not to chase every fandom theory.
+  </p>
+
+  <h2>Why this site exists</h2>
+  <p>
+    Empyrean Club has two jobs. The first is to be a genuinely useful fan guide to
+    <a href="/the-empyrean-series/">The Empyrean series</a>, with a clear
+    <a href="/empyrean-series-reading-order/">reading order</a> and individual guides for
+    <a href="/fourth-wing/">Fourth Wing</a>, <a href="/iron-flame/">Iron Flame</a>, and
+    <a href="/onyx-storm/">Onyx Storm</a>. The second is to demonstrate a deliberate SEO process:
+    keyword research, pillar-and-cluster architecture, technical SEO, accessibility, and honest
+    measurement.
+  </p>
+  <p>
+    That second job is why the site has a visible editorial policy, documented sources, and a
+    checklist log. It is also why the design is built around fast static pages instead of scripts
+    that exist only to impress a template.
+  </p>
+
+  <h2>Editorial policy</h2>
+  <ul>
+    <li><strong>Original writing.</strong> Summaries, verdicts, content-note explanations, and FAQ answers are written for this site. Official synopses, publisher blurbs, wiki pages, and review text are not copied.</li>
+    <li><strong>Facts have a source.</strong> Release dates and official content notes are checked against <a href={SITE.officialAuthorUrl} target="_blank" rel="noopener noreferrer">Rebecca Yarros's official Empyrean page</a> and the publisher's pages.</li>
+    <li><strong>Spoilers are labelled.</strong> Book pages provide a spoiler-free overview first. Major turns are hidden in a <code>&lt;details&gt;</code> spoiler box with a visible warning, not dropped into the first screen or the meta description.</li>
+    <li><strong>Unverified futures are left out.</strong> If a future book or release date cannot be confirmed on the official page, it is not presented as fact. The site uses "not yet confirmed" rather than guessing.</li>
+    <li><strong>Images are original.</strong> The site uses CSS, SVG, and generated textures. It does not host or reproduce copyrighted book covers.</li>
+    <li><strong>Corrections are welcome.</strong> If a fact is wrong, the <a href="/contact/">contact page</a> is the fastest way to flag it.</li>
+  </ul>
+
+  <h2>About the author</h2>
+  <div class="author-box">
+    <div class="avatar-mark" aria-hidden="true">YS</div>
+    <div>
+      <p class="eyebrow">Author bio</p>
+      <h3 class="mt-1">Yashvi Satote</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        {SITE.author.bio}
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        Reading background: fantasy romance, dragon lore, and far too many books about schools that
+        should probably be shut down by a health-and-safety inspector. SEO background: technical
+        audits, content architecture, accessibility, and search-intent research.
+      </p>
+    </div>
+  </div>
+
+  <h2>Disclosure</h2>
+  <p>
+    Empyrean Club is not affiliated with Rebecca Yarros, Entangled Publishing, Red Tower Books, or
+    any film, television, or merchandise rights holder. Book titles, character names, and related
+    marks belong to their respective owners. The site does not currently use affiliate links. If
+    that changes, the affected page will carry a clear disclosure before the link.
+  </p>
+  <p>
+    The site uses no advertising network, no comment system, and no account system. See the
+    <a href="/privacy-policy/">privacy policy</a> for the short version of what that means.
+  </p>
+
+  <h2>How the guides are made</h2>
+  <ol>
+    <li><strong>Check the official facts.</strong> Release dates, series numbering, and content notes are verified against the author and publisher pages.</li>
+    <li><strong>Read for structure, not quotation.</strong> The goal is an original summary and a useful reader verdict, not a paraphrased publisher blurb.</li>
+    <li><strong>Separate setup from spoilers.</strong> Each book page is written so a new reader can stop before the twist and still get value.</li>
+    <li><strong>Test the result.</strong> The site is built with Astro, checked for broken links, audited for accessibility, and reviewed against the SEO checklist.</li>
+  </ol>
+
+  <FAQ
+    items={faq}
+    title="About the site: quick answers"
+    intro="The short version of the editorial policy."
+    id="about-faq"
+  />
+</PageLayout>

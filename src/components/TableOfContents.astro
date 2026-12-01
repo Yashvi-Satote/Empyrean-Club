@@ -1,0 +1,41 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const visibleHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+  visibleHeadings.length > 0 && (
+    <nav class="toc sticky top-32" aria-labelledby="toc-heading">
+      <p id="toc-heading" class="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-gold">
+        On this page
+      </p>
+      <ol class="mt-3 space-y-0.5">
+        {visibleHeadings.map((heading) => (
+          <li>
+            <a href={`#${heading.slug}`} data-depth={heading.depth}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-5 border-t border-gold/15 pt-4">
+        <a
+          class="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-muted hover:text-gold-light"
+          href="#faq"
+        >
+          Jump to FAQ <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </nav>
+  )
+}
