@@ -176,7 +176,7 @@ The full rationale, search evidence, and cannibalization notes are in [`docs/key
 
 ## Performance
 
-The site ships no client-side framework JavaScript. Fonts are self-hosted and preloaded, with `font-display: optional` to keep cumulative layout shift at zero. The hero image is served through Astro's image pipeline with responsive widths. Mobile Lighthouse performance ranged from **86 to 98** on the audited pages; desktop home scored **100**. All pages scored **100** for accessibility, best practices, and SEO. Full results are in [`docs/seo-report.md`](docs/seo-report.md).
+The site ships no client-side framework JavaScript. Fonts are self-hosted and preloaded, with `font-display: optional` to keep cumulative layout shift at zero. The hero image is served through Astro's image pipeline with responsive widths. Mobile Lighthouse performance ranged from **86 to 98** on the local audited pages; desktop home scored **100**. All pages scored **100** for accessibility, best practices, and SEO. A live mobile run against the Vercel home page scored **99** performance with LCP 1.9 s, CLS 0, and TBT 65 ms. Full results are in [`docs/seo-report.md`](docs/seo-report.md).
 
 ## Deployment
 
@@ -231,7 +231,8 @@ The checked-in `netlify.toml` is an alternative deployment path:
 | Lighthouse mobile | Performance 86–98; Accessibility 100; Best Practices 100; SEO 100 |
 | Lighthouse desktop | Performance 100; Accessibility 100; Best Practices 100; SEO 100 |
 | Layout checks | No horizontal overflow at 360 px on all nine indexable pages |
-| Post-deploy smoke test | Home, book, contact, robots, sitemap, and 404 return expected statuses; canonical/OG/robots/sitemap use the Vercel host; security and cache headers present |
+| Post-deploy smoke test | Home, book, contact, robots, sitemap, and 404 return expected statuses; all 9 sitemap URLs have matching canonicals and one H1; security and cache headers present |
+| Live Lighthouse mobile (home) | Performance 99; Accessibility 100; Best Practices 100; SEO 100; LCP 1.9 s; CLS 0; TBT 65 ms |
 | Dependency audit | 2 moderate dev-only advisories in `linkinator`'s glob/minimatch chain; no runtime dependency exposure |
 
 ## Known limitations
@@ -240,7 +241,7 @@ The checked-in `netlify.toml` is an alternative deployment path:
 - **A custom domain is not configured.** The live site uses the Vercel production host `https://empyrean-club-theta.vercel.app`, and canonicals, OG URLs, robots, and the sitemap follow that host. Set `SITE_URL` or attach a custom domain before submitting the site as a branded property.
 - **The contact form is a template.** The Formspree ID and contact email are placeholders; the form will not deliver until they are replaced.
 - **Search Console and Bing verification are not configured.** The meta tags are environment-driven and intentionally omitted from the local build.
-- **Live performance has not been fully re-audited.** The deployment passed smoke tests, but the Lighthouse and link-checker results above come from the local production preview. Re-run them against the live host, where compression and the CDN may change the numbers.
+- **Live performance is verified on the home page only.** The live mobile Lighthouse run scored 99, but the other eight pages and the full link checker still need a live re-run. The other Lighthouse and link-checker results above come from the local production preview.
 - **Scope is intentionally limited to the first three books.** Later releases, fan theories, merchandise, and speculative future-book news are out of scope. The official author page is the source of truth for publication updates.
 - **Two moderate npm advisories remain in a dev-only link-checking dependency.** They are not part of the deployed static output.
 

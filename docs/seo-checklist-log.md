@@ -331,6 +331,8 @@ Checked on December 1, 2026 against `https://empyrean-club-theta.vercel.app`.
 | 404 handling | PASS | `/does-not-exist-xyz` returns HTTP 404 |
 | Security headers | PASS | `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and `X-Frame-Options` present |
 | Asset caching | PASS | `/_astro/*.css` returns `Cache-Control: public, max-age=31536000, immutable` |
+| Sitemap URL sweep | PASS | All 9 URLs return HTTP 200 with matching canonicals and exactly one H1 |
+| Live Lighthouse mobile (home) | PASS | Performance 99, Accessibility 100, Best Practices 100, SEO 100; LCP 1.9 s, CLS 0, TBT 65 ms |
 | GitHub auto-deploy | PENDING | Repository is public; `vercel git connect` failed until the Vercel GitHub integration is installed on the account |
 | Contact form delivery | PENDING | The form still posts to the Formspree placeholder `your-form-id` |
 
