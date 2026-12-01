@@ -190,6 +190,8 @@ The repository is Vercel-ready with the default Astro preset:
 - `astro.config.mjs` resolves the canonical origin in this order: `SITE_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, then the local placeholder `https://empyreanclub.com`
 - On Vercel, canonicals, Open Graph URLs, `robots.txt`, and the sitemap automatically use the project’s production domain
 - Set `SITE_URL` only when using a custom domain or a different host
+- `vercel.json` adds security headers and immutable caching for `/_astro/*` and `/fonts/*`
+- `.vercelignore` keeps local audit output and build artifacts out of the upload
 
 Import the GitHub repository in the Vercel dashboard, or deploy from the CLI with `npx vercel --prod`. Add the verification variables under **Project Settings → Environment Variables**.
 
